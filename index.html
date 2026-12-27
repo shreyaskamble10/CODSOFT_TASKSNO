@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="quiz-container">
+
+        <h1>Online Quiz Maker</h1>
+        <p>Select a technology and test your knowledge!</p>
+
+        <!-- Category Screen -->
+        <section id="category-screen">
+
+            <div class="category-grid">
+                <button class="category-card" data-category="HTML">HTML</button>
+                <button class="category-card" data-category="CSS">CSS</button>
+                <button class="category-card" data-category="JavaScript">JavaScript</button>
+                <button class="category-card" data-category="Node.js">Node.js</button>
+                <button class="category-card" data-category="React.js">React.js</button>
+                <button class="category-card" data-category="MongoDB">MongoDB</button>
+                <button class="category-card" data-category="Express.js">Express.js</button>
+            </div>
+
+            <p id="selected-category">No category selected</p>
+
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" style="display: none;">
+
+            <h2 id="quiz-title">HTML Quiz</h2>
+
+            <p id="question-number">Question 1 of 30</p>
+
+            <h3 id="question-text">What does HTML stand for?</h3>
+
+            <div id="answer-options">
+                <button class="answer-btn">Hyper Text Markup Language</button>
+                <button class="answer-btn">High Text Machine Language</button>
+                <button class="answer-btn">Hyperlinks and Text Markup Language</button>
+                <button class="answer-btn">Home Tool Markup Language</button>
+            </div>
+
+            <p id="feedback"></p>
+
+            <button id="back-btn">Back to Categories</button>
+
+        </section>
+
+    </main>
+
+    <script src="questions/html.js"></script>
+    <script src="questions/css.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
