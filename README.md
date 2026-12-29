@@ -1,11 +1,12 @@
-# CODSOFT_TASKSNO
-CodSoft Internship Projects
+# ByteQuiz
 
-# Online Quiz Maker
+**Practice technical questions. Build confidence. Crack interviews.**
 
-An interactive web-based quiz application where users can test their knowledge of seven web development technologies.
+ByteQuiz is an interactive, web-based technical interview practice platform. It helps learners prepare for technical interviews by practising multiple-choice questions across popular web development technologies.
 
 ## Technologies Covered
+
+ByteQuiz currently includes nine quiz categories:
 
 - HTML
 - CSS
@@ -14,21 +15,26 @@ An interactive web-based quiz application where users can test their knowledge o
 - React.js
 - MongoDB
 - Express.js
+- TypeScript
+- SQL
 
 ## Features
 
-- Seven technology-based quiz categories.
-- 30 multiple-choice questions per category.
-- Instant feedback for correct and incorrect answers.
-- Score calculation after completing a quiz.
-- Simple and user-friendly interface.
-- Option to return to the category selection screen.
+- Nine technology-based quiz categories.
+- 30 multiple-choice questions in each category.
+- 15-minute timer for each quiz.
+- Automatic quiz completion when the timer reaches zero.
+- Instant answer feedback.
+- Correct answers are highlighted in green.
+- Incorrect selections are highlighted in red, while the correct answer is also revealed.
+- Score displayed after completing a quiz.
+- Option to return to the category selection screen and choose another quiz.
 
 ## Technologies Used
 
-- HTML5
-- CSS3
-- JavaScript
+- **HTML5** – application structure
+- **CSS3** – styling and responsive layout
+- **JavaScript** – quiz logic, question handling, answer validation, scoring, and timer
 
 ## Project Structure
 
@@ -44,23 +50,28 @@ online-quiz-maker/
 │   ├── nodejs.js
 │   ├── react.js
 │   ├── mongodb.js
-│   └── express.js
+│   ├── express.js
+│   ├── typescript.js
+│   └── sql.js
 └── README.md
 ```
 
 ## How to Run
 
-1. Clone this repository.
-2. Open the project folder in VS Code.
-3. Open `index.html` in a browser, or use the Live Server extension.
-4. Select a technology and start the quiz.
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/shreyaskamble10/CODSOFT_TASKSNO.git
+   ```
+2. Open the `online-quiz-maker` project folder in VS Code.
+3. Open `index.html` in your browser, or run it using the Live Server extension.
+4. Select a technology category and start practising.
 
 ## Project Status
 
-In Development – Additional quiz categories and improvements are being completed.
+**In Development.** The core quiz functionality is implemented. Further improvements are planned to make ByteQuiz more useful for technical interview preparation.
 
 ## Developed By
 
-Shreyas Shivaji Kamble
+**Shreyas Shivaji Kamble**
 
-GitHub: [https://github.com/shreyaskamble10](https://github.com/shreyaskamble10)
+GitHub: [shreyaskamble10](https://github.com/shreyaskamble10)
