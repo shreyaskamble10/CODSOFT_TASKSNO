@@ -29,6 +29,9 @@ categoryCards.forEach((card) => {
         } else if (currentCategory === "CSS") {
             selectedQuestions = cssQuestions;
 
+        } else if (currentCategory === "JavaScript") {
+            selectedQuestions = javascriptQuestions;
+
         } else {
             alert("This quiz is not connected yet!");
             return;
