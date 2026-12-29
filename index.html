@@ -4,16 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Quiz Maker</title>
+    <title>ByteQuiz | Tech Quiz</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <main class="quiz-container">
 
-        <h1>Online Quiz Maker</h1>
-        <p>Select a technology and test your knowledge!</p>
-
+        <h1>ByteQuiz</h1>
+        <p>Practice technical questions. Build confidence. Crack interviews.</p>
         <!-- Category Screen -->
         <section id="category-screen">
 
@@ -25,6 +24,8 @@
                 <button class="category-card" data-category="React.js">React.js</button>
                 <button class="category-card" data-category="MongoDB">MongoDB</button>
                 <button class="category-card" data-category="Express.js">Express.js</button>
+                <button class="category-card" data-category="TypeScript">TypeScript</button>
+                <button class="category-card" data-category="SQL">SQL</button>    
             </div>
 
             <p id="selected-category">No category selected</p>
@@ -37,6 +38,10 @@
             <h2 id="quiz-title">HTML Quiz</h2>
 
             <p id="question-number">Question 1 of 30</p>
+            
+            <div class="quiz-info">
+                <span id="timer">⏱ 15:00</span>
+            </div>
 
             <h3 id="question-text">What does HTML stand for?</h3>
 
@@ -60,6 +65,10 @@
         <script src="questions/javascript.js"></script>
         <script src="questions/nodejs.js"></script>
         <script src="questions/react.js"></script>
+        <script src="questions/mongodb.js"></script>
+        <script src="questions/express.js"></script>
+        <script src="questions/typescript.js"></script>
+        <script src="questions/sql.js"></script>
         <script src="script.js"></script>
 </body>
 </html>

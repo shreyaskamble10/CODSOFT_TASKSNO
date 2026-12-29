@@ -11,11 +11,16 @@ const questionNumber = document.getElementById("question-number");
 const questionText = document.getElementById("question-text");
 const answerOptions = document.getElementById("answer-options");
 const feedback = document.getElementById("feedback");
+const timerElement = document.getElementById("timer");
 
 let currentCategory = "";
 let currentQuestionIndex = 0;
 let score = 0;
 let selectedQuestions = [];
+
+let timeLeft = 15 * 60;
+let timerInterval = null;
+let quizFinished = false;
 
 // Select a category
 categoryCards.forEach((card) => {
@@ -25,19 +30,22 @@ categoryCards.forEach((card) => {
 
         if (currentCategory === "HTML") {
             selectedQuestions = htmlQuestions;
-
         } else if (currentCategory === "CSS") {
             selectedQuestions = cssQuestions;
-
         } else if (currentCategory === "JavaScript") {
             selectedQuestions = javascriptQuestions;
-
         } else if (currentCategory === "Node.js") {
             selectedQuestions = nodejsQuestions;
-
         } else if (currentCategory === "React.js") {
             selectedQuestions = reactQuestions;
-
+        } else if (currentCategory === "MongoDB") {
+            selectedQuestions = mongodbQuestions;
+        } else if (currentCategory === "Express.js") {
+            selectedQuestions = expressQuestions;
+        } else if (currentCategory === "SQL") {
+            selectedQuestions = sqlQuestions;
+        } else if (currentCategory === "TypeScript") {
+            selectedQuestions = typescriptQuestions;
         } else {
             alert("This quiz is not connected yet!");
             return;
@@ -45,15 +53,50 @@ categoryCards.forEach((card) => {
 
         currentQuestionIndex = 0;
         score = 0;
+        quizFinished = false;
 
         categoryScreen.style.display = "none";
         quizScreen.style.display = "block";
 
         quizTitle.textContent = `${currentCategory} Quiz`;
 
+        startTimer();
         showQuestion();
     });
 });
+
+// Timer
+function startTimer() {
+    clearInterval(timerInterval);
+
+    timeLeft = 15 * 60;
+    updateTimer();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            showResult(true);
+        }
+    }, 1000);
+}
+
+// Update timer display
+function updateTimer() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    timerElement.textContent =
+        `⏱ ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+    if (timeLeft <= 60) {
+        timerElement.classList.add("warning");
+    } else {
+        timerElement.classList.remove("warning");
+    }
+}
 
 // Display question
 function showQuestion() {
@@ -83,12 +126,29 @@ function showQuestion() {
 
 // Check answer
 function checkAnswer(selectedIndex) {
+    if (quizFinished) return;
+
     const currentQuestion = selectedQuestions[currentQuestionIndex];
 
     const buttons = answerOptions.querySelectorAll(".answer-btn");
 
-    buttons.forEach((button) => {
+    buttons.forEach((button, index) => {
         button.disabled = true;
+
+        if (index === currentQuestion.correct) {
+            button.classList.add("correct");
+        }
+
+        console.log("Correct answer index:", currentQuestion.correct);
+        console.log("Button index:", index);
+        console.log("Button classes:", button.className);
+
+        if (
+            index === selectedIndex &&
+            selectedIndex !== currentQuestion.correct
+        ) {
+            button.classList.add("incorrect");
+        }
     });
 
     if (selectedIndex === currentQuestion.correct) {
@@ -124,19 +184,35 @@ function checkAnswer(selectedIndex) {
 }
 
 // Show final result
-function showResult() {
+function showResult(timeUp = false) {
+    if (quizFinished) return;
+
+    quizFinished = true;
+    clearInterval(timerInterval);
+
     questionNumber.textContent = "Quiz Completed!";
+
     questionText.textContent =
         `Your Score: ${score} / ${selectedQuestions.length}`;
 
     answerOptions.innerHTML = "";
 
-    feedback.textContent = "Well done! Keep practising.";
-    feedback.style.color = "green";
+    feedback.textContent = timeUp
+        ? "Time is up! Keep practising."
+        : "Well done! Keep practising.";
+
+    feedback.style.color = timeUp ? "red" : "green";
 }
 
 // Back to categories
 backButton.addEventListener("click", () => {
+    clearInterval(timerInterval);
+
+    quizFinished = true;
+
     quizScreen.style.display = "none";
     categoryScreen.style.display = "block";
+
+    timeLeft = 15 * 60;
+    updateTimer();
 });
