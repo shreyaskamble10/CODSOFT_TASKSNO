@@ -12,6 +12,7 @@ const questionText = document.getElementById("question-text");
 const answerOptions = document.getElementById("answer-options");
 const feedback = document.getElementById("feedback");
 const timerElement = document.getElementById("timer");
+const progressBar = document.getElementById("progress-bar");
 
 let currentCategory = "";
 let currentQuestionIndex = 0;
@@ -104,6 +105,12 @@ function showQuestion() {
 
     questionNumber.textContent =
         `Question ${currentQuestionIndex + 1} of ${selectedQuestions.length}`;
+    
+    const progress =
+    ((currentQuestionIndex + 1) / selectedQuestions.length) * 100;
+
+    progressBar.style.width = `${progress}%`;
+
 
     questionText.textContent = currentQuestion.question;
 
@@ -188,6 +195,7 @@ function showResult(timeUp = false) {
     if (quizFinished) return;
 
     quizFinished = true;
+    progressBar.style.width = "100%";
     clearInterval(timerInterval);
 
     questionNumber.textContent = "Quiz Completed!";
@@ -212,6 +220,7 @@ backButton.addEventListener("click", () => {
 
     quizScreen.style.display = "none";
     categoryScreen.style.display = "block";
+    progressBar.style.width = "0%";
 
     timeLeft = 15 * 60;
     updateTimer();
