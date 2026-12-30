@@ -2,11 +2,13 @@
 
 **Practice technical questions. Build confidence. Crack interviews.**
 
-ByteQuiz is an interactive, web-based technical interview practice platform. It helps learners prepare for technical interviews by practising multiple-choice questions across popular web development technologies.
+ByteQuiz is a web-based technical interview preparation platform designed to help learners practise interview-style multiple-choice questions across popular web development technologies.
+
+🌐 **Live Demo:** https://bytequiz-orpin.vercel.app/
 
 ## Technologies Covered
 
-ByteQuiz currently includes nine quiz categories:
+ByteQuiz includes nine quiz categories, with 30 questions in each category:
 
 - HTML
 - CSS
@@ -18,23 +20,31 @@ ByteQuiz currently includes nine quiz categories:
 - TypeScript
 - SQL
 
+**270 MCQs across 9 technologies.**
+
 ## Features
 
-- Nine technology-based quiz categories.
-- 30 multiple-choice questions in each category.
-- 15-minute timer for each quiz.
-- Automatic quiz completion when the timer reaches zero.
-- Instant answer feedback.
-- Correct answers are highlighted in green.
-- Incorrect selections are highlighted in red, while the correct answer is also revealed.
-- Score displayed after completing a quiz.
-- Option to return to the category selection screen and choose another quiz.
+- **Category-based practice:** Choose from nine technology-focused quizzes.
+- **Timed quizzes:** Each quiz has a 15-minute countdown.
+- **Automatic submission:** The quiz is submitted automatically when the timer reaches zero.
+- **Instant answer feedback:** See whether your selected answer is correct or incorrect.
+- **Answer highlighting:** Correct answers appear in green; an incorrect selected answer appears in red, with the correct answer revealed.
+- **Question navigation:** Move between questions using Next, Skip, and the question tracker.
+- **Progress tracking:** View attempted and remaining questions, along with the progress bar.
+- **Quiz submission:** Submit the entire quiz when you are ready.
+- **Performance summary:** Review your score, attempted questions, correct answers, wrong answers, skipped questions, and accuracy.
+- **Restart and reset:** Restart a completed quiz or reset an active quiz.
+- **Responsive interface:** Practise on desktop and mobile devices.
 
-## Technologies Used
+## Tech Stack
 
-- **HTML5** – application structure
-- **CSS3** – styling and responsive layout
-- **JavaScript** – quiz logic, question handling, answer validation, scoring, and timer
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layout |
+| JavaScript | Quiz logic, navigation, timer, answer validation, and scoring |
+| Git & GitHub | Version control and source code hosting |
+| Vercel | Deployment |
 
 ## Project Structure
 
@@ -56,22 +66,30 @@ online-quiz-maker/
 └── README.md
 ```
 
-## How to Run
+## Run Locally
 
-1. Clone this repository:
+1. Clone the repository:
+
    ```bash
    git clone https://github.com/shreyaskamble10/CODSOFT_TASKSNO.git
    ```
-2. Open the `online-quiz-maker` project folder in VS Code.
-3. Open `index.html` in your browser, or run it using the Live Server extension.
-4. Select a technology category and start practising.
+
+2. Open the project folder in Visual Studio Code.
+3. Open `index.html` in your browser, or use the Live Server extension.
+4. Choose a technology category and start practising.
+
+## Live Project
+
+Try ByteQuiz here: **https://bytequiz-orpin.vercel.app/**
 
 ## Project Status
 
-**In Development.** The core quiz functionality is implemented. Further improvements are planned to make ByteQuiz more useful for technical interview preparation.
+**Core version completed and deployed.** ByteQuiz currently provides nine technology categories, 270 MCQs, timed quizzes, question navigation, instant feedback, and performance summaries.
 
-## Developed By
+## Developer
 
 **Shreyas Shivaji Kamble**
 
-GitHub: [shreyaskamble10](https://github.com/shreyaskamble10)
+- GitHub: [@shreyaskamble10](https://github.com/shreyaskamble10)
+- Repository: [CODSOFT_TASKSNO](https://github.com/shreyaskamble10/CODSOFT_TASKSNO)
+- Live Demo: [ByteQuiz](https://bytequiz-orpin.vercel.app/)
