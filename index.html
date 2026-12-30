@@ -1,31 +1,80 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ByteQuiz | Tech Quiz</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
     <main class="quiz-container">
 
         <h1>ByteQuiz</h1>
         <p>Practice technical questions. Build confidence. Crack interviews.</p>
+
         <!-- Category Screen -->
         <section id="category-screen">
 
             <div class="category-grid">
-                <button class="category-card" data-category="HTML">HTML</button>
-                <button class="category-card" data-category="CSS">CSS</button>
-                <button class="category-card" data-category="JavaScript">JavaScript</button>
-                <button class="category-card" data-category="Node.js">Node.js</button>
-                <button class="category-card" data-category="React.js">React.js</button>
-                <button class="category-card" data-category="MongoDB">MongoDB</button>
-                <button class="category-card" data-category="Express.js">Express.js</button>
-                <button class="category-card" data-category="TypeScript">TypeScript</button>
-                <button class="category-card" data-category="SQL">SQL</button>    
+
+                <button class="category-card" data-category="HTML">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="tech-icon">
+                    <span>HTML</span>
+                    <small>Structure of web pages</small>
+                </button>
+
+                <button class="category-card" data-category="CSS">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="tech-icon">
+                    <span>CSS</span>
+                    <small>Styling and layouts</small>
+                </button>
+
+                <button class="category-card" data-category="JavaScript">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="tech-icon">
+                    <span>JavaScript</span>
+                    <small>Interactive web development</small>
+                </button>
+
+                <button class="category-card" data-category="Node.js">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="tech-icon">
+                    <span>Node.js</span>
+                    <small>Server-side JavaScript</small>
+                </button>
+
+                <button class="category-card" data-category="React.js">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="tech-icon">
+                    <span>React.js</span>
+                    <small>Component-based UI development</small>
+                </button>
+
+                <button class="category-card" data-category="MongoDB">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB" class="tech-icon">
+                    <span>MongoDB</span>
+                    <small>NoSQL database concepts</small>
+                </button>
+
+                <button class="category-card" data-category="Express.js">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express.js" class="tech-icon">
+                    <span>Express.js</span>
+                    <small>Backend API development</small>
+                </button>
+
+                <button class="category-card" data-category="TypeScript">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" class="tech-icon">
+                    <span>TypeScript</span>
+                    <small>JavaScript with static types</small>
+                </button>
+
+                <button class="category-card" data-category="SQL">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL" class="tech-icon">
+                    <span>SQL</span>
+                    <small>Relational database queries</small>
+                </button>
+
             </div>
 
             <p id="selected-category">No category selected</p>
@@ -33,46 +82,88 @@
         </section>
 
         <!-- Quiz Screen -->
-        <section id="quiz-screen" style="display: none;">
+        <section id="quiz-screen" style="display: none">
 
             <h2 id="quiz-title">HTML Quiz</h2>
 
-            <p id="question-number">Question 1 of 30</p>
-
-            <div class="progress-container">
-            <div id="progress-bar"></div>
-            </div>
-            
+            <!-- Timer -->
             <div class="quiz-info">
                 <span id="timer">⏱ 15:00</span>
             </div>
 
-            <h3 id="question-text">What does HTML stand for?</h3>
-
-            <div id="answer-options">
-                <button class="answer-btn">Hyper Text Markup Language</button>
-                <button class="answer-btn">High Text Machine Language</button>
-                <button class="answer-btn">Hyperlinks and Text Markup Language</button>
-                <button class="answer-btn">Home Tool Markup Language</button>
+            <!-- Question Statistics -->
+            <div class="quiz-stats">
+                <p>Attempted: <span id="attempted-count">0</span></p>
+                <p>Remaining: <span id="remaining-count">30</span></p>
             </div>
 
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+
+            <!-- Question Tracker -->
+            <h3>Question Navigator</h3>
+
+            <p class="tracker-info">
+                Green = Attempted | Grey = Not Attempted | Highlight = Current
+            </p>
+
+            <div id="question-tracker" class="question-tracker"></div>
+
+            <!-- Question -->
+            <p id="question-number">Question 1 of 30</p>
+
+            <h3 id="question-text"></h3>
+
+            <!-- Answer Options -->
+            <div id="answer-options"></div>
+
+            <!-- Feedback -->
             <p id="feedback"></p>
 
-            <button id="back-btn">Back to Categories</button>
+            <!-- Submit and Navigation Buttons -->
+            <div class="quiz-controls">
+
+                <button id="submit-btn" type="button">
+                    Submit Answer
+                </button>
+
+                <button id="next-btn" type="button">
+                    Next Question
+                </button>
+
+                <button id="skip-btn" type="button">
+                    Skip Question
+                </button>
+
+                <button id="reset-btn" type="button">
+                    Reset Quiz
+                </button>
+
+            </div>
+
+            <button id="back-btn" type="button">
+                Back to Categories
+            </button>
 
         </section>
 
     </main>
 
-        <script src="questions/html.js"></script>
-        <script src="questions/css.js"></script>
-        <script src="questions/javascript.js"></script>
-        <script src="questions/nodejs.js"></script>
-        <script src="questions/react.js"></script>
-        <script src="questions/mongodb.js"></script>
-        <script src="questions/express.js"></script>
-        <script src="questions/typescript.js"></script>
-        <script src="questions/sql.js"></script>
-        <script src="script.js"></script>
+    <!-- Question Files -->
+    <script src="questions/html.js"></script>
+    <script src="questions/css.js"></script>
+    <script src="questions/javascript.js"></script>
+    <script src="questions/nodejs.js"></script>
+    <script src="questions/react.js"></script>
+    <script src="questions/mongodb.js"></script>
+    <script src="questions/express.js"></script>
+    <script src="questions/typescript.js"></script>
+    <script src="questions/sql.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
 </body>
 </html>
